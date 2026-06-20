@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professional Live Invoice Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      class="no-print"
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Print optimization media query to output a clean invoice paper */
+      @media print {
+        body {
+          background: white !important;
+          color: black !important;
+          padding: 0 !important;
+        }
+        .no-print {
+          display: none !important;
+        }
+        .print-compact {
+          padding: 0 !important;
+          border: none !important;
+          box-shadow: none !important;
+          background: transparent !important;
+          backdrop-filter: none !important;
+        }
+        input,
+        textarea,
+        select {
+          background: transparent !important;
+          border: none !important;
+          padding: 0 !important;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+          -webkit-appearance: none;
+          margin: 0;
+        }
+        /* Force images to print cleanly */
+        img {
+          display: block !important;
+          max-height: 80px !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-tr from-slate-50 via-rose-50 to-orange-100 min-h-screen py-8 px-4 flex items-center justify-center antialiased"
+  >
+    <div
+      class="w-full max-w-5xl bg-white/80 backdrop-blur-md border border-white rounded-3xl shadow-[0_20px_50px_rgba(225,29,72,0.04)] overflow-hidden print-compact transition-all duration-300 hover:shadow-[0_20px_50px_rgba(225,29,72,0.08)]"
+    >
+      <!-- Top Action Navigation Bar Bar -->
+      <div
+        class="bg-slate-900/90 backdrop-blur-md px-6 py-4 flex justify-between items-center no-print border-b border-slate-800"
+      >
+        <div class="flex items-center gap-3">
+          <a
+            href="index.html"
+            class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-all duration-200"
+          >
+            <i class="fa-solid fa-arrow-left text-sm"></i>
+          </a>
+          <span
+            class="text-xs font-black text-slate-200 uppercase tracking-widest flex items-center gap-2"
+            ><i class="fa-solid fa-file-invoice text-rose-500"></i> Live Invoice
+            Creator</span
+          >
+        </div>
+        <div class="flex gap-2">
+          <button
+            onclick="window.print()"
+            class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow-md shadow-emerald-900/20 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2"
+          >
+            <i class="fa-solid fa-print"></i> Print / Save PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Core Content Space Block Area -->
+      <div class="p-6 md:p-10 space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-4">
+            <input
+              type="file"
+              id="logo-uploader"
+              accept="image/*"
+              class="hidden no-print"
+              onchange="previewBusinessLogo(event)"
+            />
+
+            <div
+              onclick="triggerLogoUpload()"
+              id="logo-preview-container"
+              class="border-2 border-dashed border-gray-200 w-44 h-20 rounded-2xl flex items-center justify-center text-xs text-gray-400 font-bold bg-gray-50/50 cursor-pointer hover:bg-rose-50/30 hover:border-rose-400/50 transition-all overflow-hidden relative group"
+            >
+              <span
+                id="logo-placeholder-text"
+                class="no-print text-center px-2 text-gray-400 group-hover:text-rose-500 transition-colors"
+                ><i class="fa-solid fa-cloud-arrow-up text-sm mb-1 block"></i>
+                Business Logo</span
+              >
+              <img
+                id="logo-img"
+                class="hidden w-full h-full object-contain p-2"
+                alt="Business Logo"
+              />
+
+              <div
+                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white font-black text-[10px] uppercase tracking-wider transition-all duration-200 no-print backdrop-blur-xs"
+                id="logo-hover-overlay"
+              >
+                Change Logo
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <input
+                type="text"
+                placeholder="Your Business / Shop Name"
+                class="text-2xl font-black text-gray-800 placeholder-gray-300 focus:outline-none w-full border-b border-transparent hover:border-gray-200 focus:border-rose-500 py-1 transition-all"
+              />
+              <textarea
+                placeholder="Your Business Address, Phone, Email details..."
+                class="text-sm text-gray-500 placeholder-gray-300 focus:outline-none w-full h-14 resize-none border-b border-transparent hover:border-gray-200 focus:border-rose-500 transition-all leading-relaxed"
+              ></textarea>
+            </div>
+          </div>
+
+          <div
+            class="flex flex-col md:items-end justify-between space-y-4 md:text-right"
+          >
+            <h1
+              class="text-4xl font-black text-slate-800 tracking-tight bg-gradient-to-r from-slate-800 to-slate-900 bg-clip-text text-transparent"
+            >
+              INVOICE
+            </h1>
+            <div
+              class="space-y-2 text-sm text-gray-600 w-full md:max-w-xs bg-gray-50/50 border border-gray-100 p-4 rounded-2xl print:bg-transparent print:border-none print:p-0"
+            >
+              <div
+                class="flex justify-between md:justify-end gap-3 items-center"
+              >
+                <strong
+                  class="text-xs font-bold text-gray-400 uppercase tracking-wider"
+                  >Invoice No:</strong
+                >
+                <input
+                  type="text"
+                  value="INV-2026-001"
+                  class="w-32 text-left md:text-right bg-transparent focus:outline-none font-bold text-gray-700 border-b border-gray-200 focus:border-rose-500 transition-colors"
+                />
+              </div>
+              <div
+                class="flex justify-between md:justify-end gap-3 items-center"
+              >
+                <strong
+                  class="text-xs font-bold text-gray-400 uppercase tracking-wider"
+                  >Date:</strong
+                >
+                <input
+                  type="date"
+                  id="invoice-date"
+                  class="bg-transparent focus:outline-none text-left md:text-right text-gray-700 font-semibold border-b border-gray-200 focus:border-rose-500 transition-colors cursor-pointer"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-gray-100" />
+
+        <!-- Billing Destination Address Block -->
+        <div
+          class="bg-slate-50/50 p-6 rounded-2xl border border-gray-100 max-w-md print-compact print:p-0"
+        >
+          <h3
+            class="text-xs font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2"
+          >
+            <i class="fa-solid fa-user text-rose-500/70"></i> Bill To (Customer
+            Details)
+          </h3>
+          <div class="space-y-2.5">
+            <input
+              type="text"
+              placeholder="Customer Name / Company Name"
+              class="w-full bg-transparent font-bold text-gray-800 placeholder-gray-300 focus:outline-none border-b border-transparent hover:border-gray-200 focus:border-rose-500 py-0.5 transition-colors"
+            />
+            <input
+              type="text"
+              placeholder="Customer Phone / Email"
+              class="w-full bg-transparent text-sm text-gray-600 placeholder-gray-300 focus:outline-none border-b border-transparent hover:border-gray-200 focus:border-rose-500 py-0.5 transition-colors"
+            />
+            <input
+              type="text"
+              placeholder="Shipping / Billing Address"
+              class="w-full bg-transparent text-sm text-gray-500 placeholder-gray-300 focus:outline-none border-b border-transparent hover:border-gray-200 focus:border-rose-500 py-0.5 transition-colors"
+            />
+          </div>
+        </div>
+
+        <!-- Ledger Line Items Grid Processing Table System Container -->
+        <div
+          class="overflow-x-auto rounded-xl border border-gray-100 bg-white/40 print:border-none print:bg-transparent"
+        >
+          <table class="w-full text-left border-collapse" id="items-table">
+            <thead>
+              <tr
+                class="border-b border-slate-200/60 bg-slate-50/50 text-xs font-bold text-slate-400 uppercase tracking-wider print:bg-transparent"
+              >
+                <th class="py-3 px-4 w-5/12">Item Description</th>
+                <th class="py-3 text-center w-1/12">Qty</th>
+                <th class="py-3 text-right w-2/12">Rate</th>
+                <th class="py-3 text-center w-2/12">Tax %</th>
+                <th class="py-3 text-right pr-4 w-2/12">Total</th>
+                <th class="py-3 text-center w-1/12 no-print"></th>
+              </tr>
+            </thead>
+            <tbody
+              id="invoice-rows-container"
+              class="divide-y divide-gray-100/60"
+            ></tbody>
+          </table>
+        </div>
+
+        <button
+          onclick="addNewLineItemRow()"
+          class="text-rose-600 hover:text-rose-700 font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 transition-all duration-200 bg-rose-50 hover:bg-rose-100/70 px-4 py-2.5 rounded-xl no-print"
+        >
+          <i class="fa-solid fa-plus-circle text-sm"></i> Add New Line Item
+        </button>
+
+        <hr class="border-gray-100" />
+
+        <!-- Ledger Totals Math Summaries Board Panel -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
+          <div>
+            <label
+              class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3"
+              >Payment Terms / Special Notes</label
+            >
+            <textarea
+              placeholder="Enter bank account routing number, return policies, warranty info, or customer greetings..."
+              class="w-full p-4 bg-slate-50/50 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:ring-4 focus:ring-rose-100/50 focus:border-rose-500 text-gray-600 h-28 resize-none transition-all duration-200 print:bg-transparent print:p-0 print:border-none"
+            ></textarea>
+          </div>
+
+          <div
+            class="bg-gradient-to-br from-rose-50/40 to-orange-50/30 border border-rose-100/60 p-6 rounded-3xl flex flex-col justify-center space-y-4 print:bg-transparent print:border-none print:p-0"
+          >
+            <div class="flex justify-between text-sm font-medium text-gray-500">
+              <span>Subtotal Value:</span>
+              <span class="font-bold text-slate-700" id="summary-subtotal"
+                >0.00</span
+              >
+            </div>
+            <div
+              class="flex justify-between text-sm font-medium text-gray-500 items-center gap-4"
+            >
+              <span>Discount / Adjustment:</span>
+              <div class="flex items-center gap-1.5 no-print">
+                <input
+                  type="number"
+                  id="discount-input"
+                  value="0"
+                  oninput="calculateInvoiceTotals()"
+                  class="w-16 p-1 text-right border border-gray-200 rounded-lg bg-white text-sm font-bold text-gray-700 focus:outline-none focus:border-rose-500"
+                />
+                <select
+                  id="discount-type"
+                  onchange="calculateInvoiceTotals()"
+                  class="p-1 border border-gray-200 rounded-lg bg-white text-xs font-black text-gray-500 focus:outline-none cursor-pointer"
+                >
+                  <option value="flat">Flat</option>
+                  <option value="percent">%</option>
+                </select>
+              </div>
+              <span
+                class="font-bold text-slate-700 print:inline hidden"
+                id="print-discount-val"
+                >0.00</span
+              >
+            </div>
+            <div class="flex justify-between text-sm font-medium text-gray-500">
+              <span>Total Tax Collected:</span>
+              <span class="font-bold text-slate-700" id="summary-tax"
+                >0.00</span
+              >
+            </div>
+            <hr class="border-rose-100/70 my-1" />
+            <div class="flex justify-between items-center">
+              <span
+                class="text-xs font-black text-slate-400 uppercase tracking-widest"
+                >Grand Total:</span
+              >
+              <span
+                class="text-3xl md:text-4xl font-black text-rose-700 tracking-tight"
+                id="summary-grand-total"
+                >0.00</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script routing pipeline target locator -->
+    <script src="js/invoice-calc.js"></script>
+  </body>
+</html>

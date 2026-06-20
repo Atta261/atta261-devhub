@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body
+    class="bg-gradient-to-tr from-slate-50 via-emerald-50 to-teal-100 flex items-center justify-center min-h-screen p-4 antialiased"
+  >
+    <div
+      class="bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-[0_20px_50px_rgba(4,120,87,0.07)] border border-white w-full max-w-md transition-all duration-300 hover:shadow-[0_20px_50px_rgba(4,120,87,0.12)]"
+    >
+      <div class="flex items-center gap-4 mb-8">
+        <a
+          href="index.html"
+          class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-50 text-gray-500 hover:text-emerald-600 hover:bg-emerald-50 transition-all duration-200"
+          title="Go Back"
+        >
+          <i class="fa-solid fa-arrow-left text-lg"></i>
+        </a>
+        <div>
+          <h1 class="text-2xl font-extrabold text-gray-800 tracking-tight">
+            BMI Calculator
+          </h1>
+          <p class="text-xs text-gray-400 mt-0.5">
+            Check your body mass index instantly
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-5">
+        <div>
+          <label
+            class="flex items-center gap-2 text-sm font-semibold text-gray-600 mb-2"
+          >
+            <i class="fa-solid fa-weight-scale text-emerald-500"></i>
+            Weight (KG)
+          </label>
+          <input
+            type="number"
+            id="bmi-weight"
+            placeholder="e.g., 70"
+            class="w-full p-3.5 bg-gray-50/50 border border-gray-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 focus:bg-white transition-all duration-200 text-gray-700 font-medium"
+          />
+        </div>
+
+        <div>
+          <label
+            class="flex items-center gap-2 text-sm font-semibold text-gray-600 mb-2"
+          >
+            <i class="fa-solid fa-sliders text-emerald-500"></i>
+            Height Unit
+          </label>
+          <div
+            class="flex bg-gray-100/80 p-1 rounded-2xl border border-gray-200/50"
+          >
+            <button
+              id="btn-cm"
+              onclick="switchHeightUnit('cm')"
+              class="w-1/2 py-2.5 text-xs font-bold rounded-xl bg-white text-emerald-600 shadow-sm transition-all duration-300"
+            >
+              Centimeters (CM)
+            </button>
+            <button
+              id="btn-ft"
+              onclick="switchHeightUnit('ft')"
+              class="w-1/2 py-2.5 text-xs font-bold rounded-xl text-gray-500 hover:text-gray-700 transition-all duration-300"
+            >
+              Feet / Inches
+            </button>
+          </div>
+        </div>
+
+        <div id="height-cm-container" class="transition-all duration-300">
+          <label
+            class="flex items-center gap-2 text-sm font-semibold text-gray-600 mb-2"
+          >
+            <i class="fa-solid fa-ruler-vertical text-emerald-500"></i>
+            Height (CM)
+          </label>
+          <input
+            type="number"
+            id="bmi-height-cm"
+            placeholder="e.g., 175"
+            class="w-full p-3.5 bg-gray-50/50 border border-gray-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 focus:bg-white transition-all duration-200 text-gray-700 font-medium"
+          />
+        </div>
+
+        <div
+          id="height-ft-container"
+          class="hidden flex gap-4 transition-all duration-300"
+        >
+          <div class="w-1/2">
+            <label
+              class="flex items-center gap-2 text-sm font-semibold text-gray-600 mb-2"
+            >
+              <i class="fa-solid fa-ruler-vertical text-emerald-500"></i>
+              Feet
+            </label>
+            <input
+              type="number"
+              id="bmi-height-ft"
+              placeholder="e.g., 5"
+              class="w-full p-3.5 bg-gray-50/50 border border-gray-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 focus:bg-white transition-all duration-200 text-gray-700 font-medium"
+            />
+          </div>
+          <div class="w-1/2">
+            <label
+              class="flex items-center gap-2 text-sm font-semibold text-gray-600 mb-2"
+            >
+              <i class="fa-solid fa-ruler text-emerald-500"></i>
+              Inches
+            </label>
+            <input
+              type="number"
+              id="bmi-height-in"
+              placeholder="e.g., 7"
+              class="w-full p-3.5 bg-gray-50/50 border border-gray-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 focus:bg-white transition-all duration-200 text-gray-700 font-medium"
+            />
+          </div>
+        </div>
+
+        <button
+          onclick="calculateBMI()"
+          class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-4 rounded-2xl font-bold hover:from-emerald-700 hover:to-teal-700 transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-heart-pulse"></i>
+          Calculate BMI
+        </button>
+      </div>
+
+      <div
+        id="bmi-result"
+        style="display: none"
+        class="mt-8 p-6 rounded-2xl border text-center transition-all duration-300"
+      >
+        <p
+          class="text-xs font-bold tracking-wider uppercase mb-2 text-gray-400"
+        >
+          Your BMI Score
+        </p>
+        <h2
+          id="text-bmi-score"
+          class="text-4xl font-black block tracking-tight mb-3 text-gray-800"
+        >
+          --
+        </h2>
+        <p
+          id="text-bmi-status"
+          class="text-xs font-bold bg-white inline-block px-4 py-1.5 rounded-full border shadow-sm tracking-wide"
+        >
+          --
+        </p>
+      </div>
+    </div>
+
+    <script src="js/bmi-calc.js"></script>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Percentage Calculator</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-md">
+      <div class="flex items-center gap-4 mb-6">
+        <a
+          href="index.html"
+          class="text-gray-600 hover:text-purple-600 transition-colors"
+        >
+          <i class="fa-solid fa-arrow-left text-xl"></i>
+        </a>
+        <h1 class="text-2xl font-bold text-gray-800">Percentage Calc</h1>
+      </div>
+
+      <div class="flex border-b border-gray-200 mb-6 text-sm font-medium">
+        <button
+          onclick="switchTab('simple')"
+          id="tab-simple"
+          class="w-1/2 pb-3 border-b-2 border-purple-600 text-purple-600 font-bold"
+        >
+          Simple %
+        </button>
+        <button
+          onclick="switchTab('discount')"
+          id="tab-discount"
+          class="w-1/2 pb-3 border-b-2 border-transparent text-gray-500 hover:text-purple-600"
+        >
+          Discount Calc
+        </button>
+      </div>
+
+      <div id="form-simple" class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="text-gray-600 text-sm font-medium w-12">What is</span>
+          <input
+            type="number"
+            id="percent-val"
+            placeholder="15"
+            class="w-20 p-2 border border-gray-300 rounded-xl focus:outline-none focus:border-purple-500 text-center"
+          />
+          <span class="text-gray-600 text-sm font-medium">% of</span>
+          <input
+            type="number"
+            id="total-val"
+            placeholder="1200"
+            class="w-full p-2 border border-gray-300 rounded-xl focus:outline-none focus:border-purple-500"
+          />
+        </div>
+
+        <button
+          onclick="calculateSimplePercent()"
+          class="w-full bg-purple-600 text-white p-3 rounded-xl font-bold hover:bg-purple-700 transition-colors shadow-md"
+        >
+          Calculate
+        </button>
+
+        <div
+          id="result-simple"
+          class="hidden bg-purple-50 p-4 rounded-xl border border-purple-100 text-center mt-4"
+        >
+          <p class="text-gray-600 text-sm">Answer:</p>
+          <h2
+            id="text-simple-result"
+            class="text-2xl font-bold text-purple-700 mt-1"
+          >
+            --
+          </h2>
+        </div>
+      </div>
+
+      <div id="form-discount" class="space-y-4 hidden">
+        <div>
+          <label class="block text-sm font-medium text-gray-600 mb-1"
+            >Original Price:</label
+          >
+          <input
+            type="number"
+            id="original-price"
+            placeholder="e.g., 2500"
+            class="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-purple-500"
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-600 mb-1"
+            >Discount (% Off):</label
+          >
+          <input
+            type="number"
+            id="discount-percent"
+            placeholder="e.g., 20"
+            class="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-purple-500"
+          />
+        </div>
+
+        <button
+          onclick="calculateDiscount()"
+          class="w-full bg-purple-600 text-white p-3 rounded-xl font-bold hover:bg-purple-700 transition-colors shadow-md"
+        >
+          Calculate Discount
+        </button>
+
+        <div
+          id="result-discount"
+          class="hidden bg-purple-50 p-4 rounded-xl border border-purple-100 space-y-2 mt-4 text-center"
+        >
+          <div>
+            <p class="text-gray-500 text-xs">You Save:</p>
+            <h3 id="text-save" class="text-lg font-bold text-green-600">--</h3>
+          </div>
+          <div class="border-t border-purple-200 pt-2">
+            <p class="text-gray-600 text-sm font-semibold">Final Price:</p>
+            <h2
+              id="text-final-price"
+              class="text-2xl font-black text-purple-700"
+            >
+              --
+            </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/percentage-calc.js"></script>
+  </body>
+</html>

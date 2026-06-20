@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ultimate Mega Unit Converter</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body
+    class="bg-gradient-to-tr from-slate-50 via-rose-50 to-orange-100 flex items-center justify-center min-h-screen p-4 antialiased"
+  >
+    <div
+      class="bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-[0_20px_50px_rgba(225,29,72,0.05)] border border-white w-full max-w-2xl transition-all duration-300 hover:shadow-[0_20px_50px_rgba(225,29,72,0.1)]"
+    >
+      <div class="flex items-center gap-4 mb-8">
+        <a
+          href="index.html"
+          class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-50 text-gray-500 hover:text-rose-600 hover:bg-rose-50 transition-all duration-200"
+          title="Go Back"
+        >
+          <i class="fa-solid fa-arrow-left text-lg"></i>
+        </a>
+        <div>
+          <h1 class="text-2xl font-extrabold text-gray-800 tracking-tight">
+            Mega Unit Converter
+          </h1>
+          <p class="text-xs text-gray-400 mt-0.5">
+            Convert between metric and imperial systems instantly
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="flex overflow-x-auto gap-2 pb-3 mb-8 border-b border-gray-100 scrollbar-none"
+        id="tabs-container"
+      >
+        <button
+          onclick="switchCategory('length')"
+          id="tab-length"
+          class="flex-none px-4 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 bg-rose-600 text-white shadow-sm shadow-rose-500/20"
+        >
+          📏 Length
+        </button>
+        <button
+          onclick="switchCategory('area')"
+          id="tab-area"
+          class="flex-none px-4 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 text-gray-500 hover:bg-gray-100"
+        >
+          🗺️ Area
+        </button>
+        <button
+          onclick="switchCategory('mass')"
+          id="tab-mass"
+          class="flex-none px-4 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 text-gray-500 hover:bg-gray-100"
+        >
+          ⚖️ Mass
+        </button>
+        <button
+          onclick="switchCategory('temperature')"
+          id="tab-temperature"
+          class="flex-none px-4 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 text-gray-500 hover:bg-gray-100"
+        >
+          🌡️ Temp
+        </button>
+        <button
+          onclick="switchCategory('data')"
+          id="tab-data"
+          class="flex-none px-4 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 text-gray-500 hover:bg-gray-100"
+        >
+          💾 Data
+        </button>
+        <button
+          onclick="switchCategory('speed')"
+          id="tab-speed"
+          class="flex-none px-4 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 text-gray-500 hover:bg-gray-100"
+        >
+          🚀 Speed
+        </button>
+      </div>
+
+      <div class="space-y-6">
+        <div>
+          <label
+            class="flex items-center gap-2 text-sm font-semibold text-gray-600 mb-2"
+          >
+            <i class="fa-solid fa-pen-to-square text-rose-500"></i>
+            Enter Value
+          </label>
+          <input
+            type="number"
+            id="input-val"
+            oninput="runConversion()"
+            placeholder="Type number..."
+            class="w-full p-4 bg-gray-50/50 border border-gray-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-rose-100 focus:border-rose-500 focus:bg-white transition-all duration-200 text-xl font-bold text-gray-800"
+          />
+        </div>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50/50 p-5 rounded-2xl border border-gray-100"
+        >
+          <div>
+            <label
+              class="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"
+            >
+              <i class="fa-solid fa-right-from-bracket text-rose-400"></i>
+              From Unit
+            </label>
+            <select
+              id="unit-from"
+              onchange="runConversion()"
+              class="w-full p-3.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-4 focus:ring-rose-100 focus:border-rose-500 bg-white font-semibold text-gray-700 text-sm transition-all duration-200 cursor-pointer"
+            ></select>
+          </div>
+          <div>
+            <label
+              class="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"
+            >
+              <i class="fa-solid fa-right-to-bracket text-rose-400"></i>
+              To Unit
+            </label>
+            <select
+              id="unit-to"
+              onchange="runConversion()"
+              class="w-full p-3.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-4 focus:ring-rose-100 focus:border-rose-500 bg-white font-semibold text-gray-700 text-sm transition-all duration-200 cursor-pointer"
+            ></select>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="result-wrapper"
+        class="hidden bg-gradient-to-r from-rose-50/60 to-orange-50/40 p-6 rounded-2xl border border-rose-100/70 text-center mt-8 space-y-3 transition-all duration-500"
+      >
+        <p class="text-xs font-bold tracking-wider uppercase text-gray-400">
+          Calculated Output
+        </p>
+        <h2
+          id="output-text"
+          class="flex flex-wrap items-center justify-center gap-y-2 text-xl md:text-2xl font-black text-rose-700 break-all leading-tight"
+        >
+          0
+        </h2>
+      </div>
+    </div>
+
+    <script src="js/unit-calc.js"></script>
+  </body>
+</html>
